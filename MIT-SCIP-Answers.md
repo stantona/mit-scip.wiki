@@ -3,6 +3,7 @@
 **Answer**
 
 The advantage of this implementation is simple: 
+
 The `adjoin-set` method can add an element without having to check if the element exists. This makes `adjoin-set` an O(1) operation, not an O(N) operation for the non-duplicate implementation.
 
 This has performance benefits for both `union-set` and `intersection-set`.
