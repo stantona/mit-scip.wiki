@@ -40,7 +40,7 @@ This has obvious advantages for sets that contain many values. The performance b
 **Answer.** For an ordered set `(2 3 6 9 12 15)` and we want to execute `adjoin-set` to add the number 7, we have to iterate through each element to determine where 7 must be placed. In this example, it will be placed between 6 and 9 to maintain the order of the set.
 
 The following scenarios need to be considered:
-* The element must be added to the end of the set, in which each element in the set must be traversed.
+* The element must be added to the end of the set, in which case each element in the set must be traversed.
 * The element is already in the set, in which case the set it is returned.
 
 ``` scheme
@@ -49,7 +49,33 @@ The following scenarios need to be considered:
 (cons 2 (cons 3 (cons 6 (adjoin-set 7 '(9 12 15)))))
 (cons 2 (cons 3 (cons 6 (cons 7 '(9 12 15)))))
 (cons 2 (cons 3 (cons 6 '(7 9 12 15))))
+;;...
 '(2 3 6 7 9 12 15)
+```
+
+**Exercise 2.62.**  Give an O(n) implementation of union-set for sets represented as ordered lists.
+
+**Answer**
+The most important consideration is to provide an O(n) implementation so we must be careful. The easiest solution is for every element in set1, call `adjoin-set`. However, the `adjoin-set` solution is O(n), which means that for every element in set1, an O(n) operation will occur on set2. Therefore, this implementation would result in an O(n^2) solution.
+
+The solution is actually very similar to `adjoin-set` for ordered sets. For example, the expanded syntax tree looks very similar to `adjoin-set` above. 
+
+``` scheme
+(union-set '(1 9 11 25 26) '(5 9 11 12 13 25 99))
+(cons 1 (union-set '(9 11 25 26) '(5 9 11 12 13 25 99)))
+(cons 1 (cons 5 (union-set '(9 11 25 26) '(9 11 12 13 25 99))))
+(cons 1 (cons 5 (cons 9 (union-set '(11 25 26) '(11 12 13 25 99)))))
+(cons 1 (cons 5 (cons 9 (cons 11 (union-set '(25 26) '(12 13 25 99))))))
+(cons 1 (cons 5 (cons 9 (cons 11 (cons 12 (union-set '(25 26) '(13 25 99)))))))
+(cons 1 (cons 5 (cons 9 (cons 11 (cons 12 (cons 13 (union-set '(25 26) '(25 99))))))))
+(cons 1 (cons 5 (cons 9 (cons 11 (cons 12 (cons 13 (cons 25 (union-set '(26) '(99)))))))))
+(cons 1 (cons 5 (cons 9 (cons 11 (cons 12 (cons 13 (cons 25 (cons 26 (union-set '() '(99))))))))))
+(cons 1 (cons 5 (cons 9 (cons 11 (cons 12 (cons 13 (cons 25 (cons 26 '(99)))))))))
+(cons 1 (cons 5 (cons 9 (cons 11 (cons 12 (cons 13 (cons 25 '(26 99))))))))
+(cons 1 (cons 5 (cons 9 (cons 11 (cons 12 (cons 13 '(25 26 99)))))))
+(cons 1 (cons 5 (cons 9 (cons 11 (cons 12 '(13 25 26 99))))))
+;;...
+'(1 5 9 11 12 13 25 26 99)
 ```
 
 
