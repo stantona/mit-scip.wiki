@@ -77,5 +77,49 @@ The solution is actually very similar to `adjoin-set` for ordered sets. For exam
 ;;...
 '(1 5 9 11 12 13 25 26 99)
 ```
+**Exercise 2.64.**  The following procedure list->tree converts an ordered list to a balanced binary tree. The helper procedure partial-tree takes as arguments an integer n and list of at least n elements and constructs a balanced tree containing the first n elements of the list. The result returned by partial-tree is a pair (formed with cons) whose car is the constructed tree and whose cdr is the list of elements not included in the tree.
 
+a. Write a short paragraph explaining as clearly as you can how partial-tree works. Draw the tree produced by list->tree for the list (1 3 5 7 9 11).
 
+**Answer.**
+Given an ordered list, 'partial-tree' constructs a tree from the first n elements of the list. The possible return values are an empty list representing a leaf, or a list with the first element representing the tree with n elements,followed by the remaining elements of the original list. This is a recursive function; `partial-tree` is called to construct the trees for the left and right side branches of a node. The node value lies in the middle of the list of size n.
+E.g:
+```
+`(partial-tree '(1 2 3 5 7 9 11 13 14 20 21 22 23 2) 7)`
+| 1 2 3 | 5 | 7 9 11 | 13 14 20 21 22 23 29 |
+|  LB   | N |   RB   |  Remaining elements  |
+LB = Left Branch
+N = Node
+RB = Right Branch
+```
+
+The left branch will similarly be constructed using 'partial-tree':
+```
+(partial-tree '(1 2 3) 3)
+|   1   |   2   |   3   |
+|  LB   |   N   |  RB   |
+```
+
+Likewise for the right-branch.
+
+To convert an entire list to a tree, 'partial-tree' is called within `list->tree` where n is the length of the list.
+
+b. What is the order of growth in the number of steps required by `list->tree` to convert a list of n elements?
+
+**Answer.**
+Appending the terminating leaf node represented by an empty list: O(1)
+`make-tree` is called for n elements in the list. Since `make-tree` builds a list of 3 elements, it's order of growth is O(1).
+
+`partial-tree` recursively builds the left and right branches, where the number of elements of each are (n-1)/2 for each.
+
+```
+T(n)  = 2*T(n/2) + 0(1)
+E.g:
+T(14) = 2*T(7) + O(1)
+T(7)  = 2*T(3) + O(1)
+T(3)  = 2*T(1) + O(1)
+T(1)  = O(1)
+T(n)  = O(n)
+```
+
+This can be explained because for every element in the list, either representing a node or a leaf, an O(1) operation occurs.
