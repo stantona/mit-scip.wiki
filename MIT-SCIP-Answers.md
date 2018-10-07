@@ -9,6 +9,7 @@ The `adjoin-set` method can add an element without having to check if the elemen
 This has performance benefits for both `union-set` and `intersection-set`.
 
 `union-set` performs at O(N) instead of O(N^2).
+
 For e.g, for two sets: (1 1 2 4) (3 3 1 2)
 ``` scheme
 (union-set (1 2 4) (1 3 3 1 2))
@@ -159,3 +160,13 @@ Suppose we have a Huffman tree for an alphabet of n symbols, and that the relati
 
 **Answer**
 After generating the trees for both n=5 and n=10, the number of bits required for the most frequent symbol is 1. For the least frequent symbol, it is n - 1. 
+
+**Exercise 2.72**
+Consider the encoding procedure that you designed in exercise 2.68. What is the order of growth in the number of steps needed to encode a symbol? Be sure to include the number of steps needed to search the symbol list at each node encountered. To answer this question in general is difficult. Consider the special case where the relative frequencies of the n symbols are as described in exercise 2.71, and give the order of growth (as a function of n) of the number of steps needed to encode the most frequent and least frequent symbols in the alphabet.
+
+**Answer**
+Inside 'encode-symbol', most of the operations, such as 'cons', 'leaf?', 'left-branch'/'right-branch' etc are O(1) operations. 'element-of-set?' is an O(N) operation. Each time the function traverses the tree, 'element-of-set?' is called. This needs to be taken into account as the branches of the tree are traversed. For the case where the tree is more or less balanced, the tree will be traversed as O(logN), so therefore, the order of growth is O(N*logN).
+
+However, in the case where the trees are not balanced as shown in exercise 2.71, the order of growth can is O(N) for the most frequent symbol, and O(N^2) for the least frequent symbol.
+
+Overall, the order of growth is O(N^2).
