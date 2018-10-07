@@ -124,7 +124,7 @@ T(n)  = O(n)
 
 This can be explained because for every element in the list, either representing a node or a leaf, an O(1) operation occurs.
 
-** Exercise 2.70 **
+**Exercise 2.70**
 The following eight-symbol alphabet with associated relative frequencies was designed to efficiently encode the lyrics of 1950s rock songs. (Note that the ``symbols'' of an ``alphabet'' need not be individual letters.)
 
 A	2	NA	16
